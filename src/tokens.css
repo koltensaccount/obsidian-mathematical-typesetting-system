@@ -1,0 +1,151 @@
+/* ==========================================================================
+   Mathematical Typesetting System — Palette & Typography Tokens
+   ========================================================================== */
+
+.theme-light {
+  --mts-paper: #f8f5ee;
+  --mts-panel: #eee9df;
+  --mts-panel-alt: #e6e0d4;
+  --mts-ink: #182333;
+  --mts-muted: #505c68;
+  --mts-rule: #8e9ba4;
+  --mts-accent: #455f73;
+  --mts-link: #405d73;
+
+  --mts-rule-definition: #58744a;
+  --mts-rule-theorem: #3b709d;
+  --mts-rule-lemma: #735b99;
+  --mts-rule-axiom: #a05246;
+  --mts-rule-remark: #795438;
+  --mts-rule-proof: #80684e;
+  --mts-rule-warning: #865932;
+  --mts-source-accent: #69706c;
+
+  --accent-h: 207;
+  --accent-s: 24%;
+  --accent-l: 37%;
+  --color-accent-1: hsl(var(--accent-h) var(--accent-s) 32%);
+  --color-accent-2: hsl(var(--accent-h) var(--accent-s) 44%);
+
+  --text-faint: color-mix(in srgb, var(--mts-muted) 76%, var(--mts-paper));
+  --link-unresolved-color: var(--mts-link);
+  --link-unresolved-opacity: 0.72;
+}
+
+.theme-dark {
+  --mts-paper: #232322;
+  --mts-panel: #2b2a28;
+  --mts-panel-alt: #33312e;
+  --mts-ink: #f6f0e6;
+  --mts-muted: #c8bfb2;
+  --mts-rule: #777e80;
+  --mts-accent: #9bb4c8;
+  --mts-link: #aabfd1;
+
+  --mts-rule-definition: #9cbd83;
+  --mts-rule-theorem: #83b6e4;
+  --mts-rule-lemma: #bca4e0;
+  --mts-rule-axiom: #e2a090;
+  --mts-rule-remark: #efc6a7;
+  --mts-rule-proof: #cdb191;
+  --mts-rule-warning: #d5a47b;
+  --mts-source-accent: #b4bbb5;
+
+  --accent-h: 207;
+  --accent-s: 24%;
+  --accent-l: 40%;
+  --color-accent-1: hsl(var(--accent-h) var(--accent-s) 35%);
+  --color-accent-2: hsl(var(--accent-h) var(--accent-s) 46%);
+
+  --text-faint: color-mix(in srgb, var(--mts-muted) 76%, var(--mts-paper));
+  --link-unresolved-color: var(--mts-link);
+  --link-unresolved-opacity: 0.78;
+}
+
+/* Match Obsidian app.css (.theme-light / .theme-dark) specificity so tokens override cleanly. */
+.theme-light,
+.theme-dark {
+  --background-primary: var(--mts-paper);
+  --background-primary-alt: var(--mts-panel);
+  --background-secondary: var(--mts-panel);
+  --background-secondary-alt: var(--mts-panel-alt);
+  --divider-color: color-mix(in srgb, var(--mts-rule) 42%, transparent);
+  --background-modifier-border: color-mix(in srgb, var(--mts-rule) 50%, transparent);
+  --background-modifier-border-focus: var(--mts-accent);
+  --background-modifier-hover: color-mix(in srgb, var(--mts-accent) 10%, transparent);
+  --background-modifier-active-hover: color-mix(in srgb, var(--mts-accent) 18%, transparent);
+
+  --text-normal: var(--mts-ink);
+  --text-muted: var(--mts-muted);
+  --text-accent: var(--mts-link);
+  --link-color: var(--mts-link);
+  --link-external-color: var(--mts-link);
+  --text-accent-hover: color-mix(in srgb, var(--mts-link) 80%, var(--mts-ink));
+
+  --color-accent: hsl(var(--accent-h) var(--accent-s) var(--accent-l));
+  --interactive-accent: var(--color-accent);
+  --interactive-accent-hover: var(--color-accent-1);
+  --text-on-accent: #ffffff;
+
+  --tab-background-active: var(--mts-paper);
+  --titlebar-background: var(--mts-panel);
+  --titlebar-background-focused: var(--mts-panel);
+
+  --radius-s: 3px;
+  --radius-m: 5px;
+
+  --font-text-theme: "Baskerville", "Iowan Old Style", "Palatino Linotype", "URW Palladio L", "Book Antiqua", "Noto Serif", Georgia, serif;
+  --font-interface-theme: "Avenir Next", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-monospace-theme: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+
+  --font-text-size: 19px;
+  --code-size: 0.80em;
+  --file-line-width: 680px;
+  --line-height-normal: 1.56;
+
+  --h1-size: 2.05em;
+  --h2-size: 1.52em;
+  --h3-size: 1.24em;
+  --h4-size: 1.08em;
+  --h5-size: 1.00em;
+  --h6-size: 0.82em;
+
+  --h1-weight: 600;
+  --h2-weight: 600;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h5-style: italic;
+  --h6-weight: 600;
+}
+
+@media (max-width: 560px) {
+  .theme-light,
+  .theme-dark {
+    --h1-size: 1.72em;
+    --h2-size: 1.38em;
+    --h3-size: 1.18em;
+  }
+}
+
+@media print {
+  .theme-light,
+  .theme-dark {
+    --mts-paper: #ffffff;
+    --mts-panel: #f5f3ee;
+    --mts-panel-alt: #ece8df;
+    --mts-ink: #17212c;
+    --mts-muted: #394551;
+    --mts-rule: #7e8a94;
+    --mts-accent: #365c79;
+    --mts-link: #174faa;
+    --mts-rule-definition: #58744a;
+    --mts-rule-theorem: #3b709d;
+    --mts-rule-lemma: #735b99;
+    --mts-rule-axiom: #a05246;
+    --mts-rule-remark: #795438;
+    --mts-rule-proof: #80684e;
+    --mts-rule-warning: #865932;
+    --mts-source-accent: #69706c;
+  }
+}

@@ -1,0 +1,179 @@
+/* ==========================================================================
+   Editorial & Textbook Typography
+   ========================================================================== */
+
+/* Chapter title (H1): full-width editorial rule beneath the title only. */
+.markdown-rendered h1,
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-1 {
+  line-height: 1.15;
+  padding-block-end: 0.24em;
+  border-block-end: 1px solid var(--mts-rule);
+}
+
+.markdown-rendered h1 {
+  margin-block: 1.35em 0.65em;
+}
+
+/* Section heading (H2): clean scale separation without a competing rule. */
+.markdown-rendered h2,
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-2 {
+  line-height: 1.2;
+}
+
+.markdown-rendered h2 {
+  margin-block: 1.65em 0.55em;
+}
+
+/* Subsection heading (H3). */
+.markdown-rendered h3,
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-3 {
+  line-height: 1.25;
+}
+
+.markdown-rendered h3 {
+  margin-block: 1.35em 0.42em;
+}
+
+/* Paragraph heading (H4): upright semibold serif. */
+.markdown-rendered h4,
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-4 {
+  line-height: 1.32;
+  letter-spacing: 0.01em;
+}
+
+.markdown-rendered h4 {
+  margin-block: 1.2em 0.35em;
+}
+
+/* Sub-paragraph heading (H5): classic textbook italic run-in style. */
+.markdown-rendered h5,
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-5 {
+  font-style: var(--h5-style);
+  font-weight: var(--h5-weight);
+  line-height: 1.35;
+}
+
+.markdown-rendered h5 {
+  margin-block: 1.15em 0.3em;
+}
+
+/* Eyebrow / label heading (H6): crisp tracked uppercase sans (no faux small-caps). */
+.markdown-rendered h6,
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-6 {
+  font-family: var(--font-interface);
+  font-weight: var(--h6-weight);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--mts-muted);
+  line-height: 1.35;
+}
+
+.markdown-rendered h6 {
+  margin-block: 1.05em 0.25em;
+}
+
+/* Authentic booktabs-style centered tables (\toprule, \midrule, \bottomrule). */
+:is(.markdown-rendered, .is-live-preview .cm-table-widget) table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  margin-block: 1.25em;
+  margin-inline: auto;
+  border-block: 1.5px solid var(--mts-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.is-live-preview .cm-embed-block:has(.cm-table-widget),
+.is-live-preview .cm-table-widget {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 100%;
+}
+
+.is-live-preview .cm-table-widget .table-wrapper {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin-inline: auto;
+}
+
+:is(.markdown-rendered, .is-live-preview .cm-table-widget) :is(th, td) {
+  border: 0;
+  padding: 0.42em 0.85em;
+  color: var(--mts-ink);
+}
+
+:is(.markdown-rendered, .is-live-preview .cm-table-widget) thead tr:first-child th {
+  border-block-start: 1.5px solid var(--mts-ink);
+}
+
+:is(.markdown-rendered, .is-live-preview .cm-table-widget) thead tr:last-child th {
+  border-block-end: 1px solid var(--mts-ink);
+}
+
+:is(.markdown-rendered, .is-live-preview .cm-table-widget) tbody tr:last-child td {
+  border-block-end: 1.5px solid var(--mts-ink);
+}
+
+:is(.markdown-rendered, .is-live-preview .cm-table-widget) th {
+  background: transparent;
+  font-weight: 600;
+}
+
+/* Prevent wide Reading View tables from overflowing narrow panes. */
+@media (max-width: 560px) {
+  .markdown-rendered > table {
+    display: block;
+    overflow-x: auto;
+    inline-size: fit-content;
+    max-inline-size: 100%;
+  }
+}
+
+/* Optical calibration for inline math and vertical rhythm for display equations. */
+.markdown-rendered mjx-container:not([display="true"]),
+.is-live-preview mjx-container:not([display="true"]) {
+  font-size: 0.94em;
+}
+
+.markdown-rendered mjx-container[display="true"],
+.is-live-preview .math-block mjx-container[display="true"] {
+  margin-block: 1.05em;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Center authored SVG diagrams without altering UI icons. */
+:is(.markdown-rendered, .markdown-source-view)
+img:is([src$=".svg" i], [src*=".svg?" i], [src*=".svg#" i]) {
+  display: block;
+  margin-inline: auto;
+  max-inline-size: 100%;
+}
+
+:is(.markdown-rendered, .markdown-source-view)
+.image-embed:has(img:is([src$=".svg" i], [src*=".svg?" i], [src*=".svg#" i])) {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  text-align: center;
+}
+
+/* Adaptive scientific SVG attachments: switch ink cleanly between themes. */
+img[src*="adaptive-"][src*=".svg"] {
+  color-scheme: light;
+  filter: none;
+}
+
+.theme-dark img[src*="adaptive-"][src*=".svg"] {
+  color-scheme: dark;
+}
+
+@media print {
+  img[src*="adaptive-"][src*=".svg"],
+  .theme-dark img[src*="adaptive-"][src*=".svg"] {
+    color-scheme: light;
+    filter: none;
+  }
+}

@@ -1,0 +1,25 @@
+/* ==========================================================================
+   Workspace Chrome & Accessibility
+   ========================================================================== */
+
+.workspace :is(button, a, input, select, textarea, [tabindex="0"]):focus-visible,
+.modal :is(button, a, input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--mts-accent);
+  outline-offset: 2px;
+}
+
+.nav-folder-title {
+  letter-spacing: 0.03em;
+}
+
+.status-bar {
+  border-radius: 0;
+}
+
+/* Keep Obsidian's revealLeaf tab flash flush with the active tab and its curved ears. */
+.mod-root .workspace-tab-header.is-active.is-flashing {
+  border-radius: var(--tab-radius-active) var(--tab-radius-active) 0 0;
+  mix-blend-mode: normal;
+  --tab-background-active: color-mix(in srgb, var(--mts-paper) 72%, var(--text-highlight-bg));
+  background-color: var(--tab-background-active);
+}
