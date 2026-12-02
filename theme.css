@@ -929,7 +929,7 @@ img[src*="adaptive-"][src*=".svg"] {
   [data-callout="solution"],
   [data-callout="source"]
 ) > .callout-title > .callout-icon {
-  color: var(--mts-muted);
+  display: none;
 }
 
 .callout:not(
