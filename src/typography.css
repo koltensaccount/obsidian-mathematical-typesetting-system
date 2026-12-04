@@ -84,7 +84,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.is-live-preview .cm-embed-block:has(.cm-table-widget),
 .is-live-preview .cm-table-widget {
   box-sizing: border-box;
   inline-size: 100%;
@@ -131,13 +130,13 @@
 }
 
 /* Optical calibration for inline math and vertical rhythm for display equations. */
-.markdown-rendered mjx-container:not([display="true"]),
-.is-live-preview mjx-container:not([display="true"]) {
+.markdown-rendered [jax]:not([display="true"]),
+.is-live-preview [jax]:not([display="true"]) {
   font-size: 0.94em;
 }
 
-.markdown-rendered mjx-container[display="true"],
-.is-live-preview .math-block mjx-container[display="true"] {
+.markdown-rendered [jax][display="true"],
+.is-live-preview .math-block [jax][display="true"] {
   margin-block: 1.05em;
   max-inline-size: 100%;
   overflow-x: auto;
@@ -153,7 +152,7 @@ img:is([src$=".svg" i], [src*=".svg?" i], [src*=".svg#" i]) {
 }
 
 :is(.markdown-rendered, .markdown-source-view)
-.image-embed:has(img:is([src$=".svg" i], [src*=".svg?" i], [src*=".svg#" i])) {
+.image-embed:is([src$=".svg" i], [src*=".svg?" i], [src*=".svg#" i]) {
   display: block;
   inline-size: 100%;
   max-inline-size: 100%;

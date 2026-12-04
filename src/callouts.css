@@ -20,8 +20,7 @@
   display: grid;
   grid-template-columns: minmax(5.5rem, 20%) minmax(0, 1fr);
   align-items: start;
-  column-gap: 0.85em;
-  row-gap: 0.35em;
+  gap: 0.35em 0.85em;
   position: relative;
   overflow: visible;
   margin-block: var(--mts-callout-gap);
@@ -48,8 +47,7 @@
   padding: 0.26em 0 0.16em;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 0.28em;
-  row-gap: 0.24em;
+  gap: 0.24em 0.28em;
   align-items: baseline;
   text-align: start;
   color: var(--mts-ink);
@@ -111,7 +109,7 @@
   margin-block: 0.55em;
 }
 
-.mts-statement > .callout-content mjx-container[display="true"] {
+.mts-statement > .callout-content [jax][display="true"] {
   margin-block: 0.7em;
 }
 
@@ -179,7 +177,7 @@
 }
 
 /* Seamless spacing for embedded callouts. */
-.internal-embed:has(.callout) > .markdown-embed-content > .markdown-rendered > .callout[data-callout] {
+.internal-embed > .markdown-embed-content > .markdown-rendered > .callout[data-callout] {
   margin-block: var(--mts-callout-gap, 0.95em);
 }
 
@@ -237,8 +235,8 @@
   padding: 0;
 }
 
-.callout[data-callout="remark"]:not(.is-collapsed) > .callout-content:has(> p:first-child) {
-  display: contents;
+.callout[data-callout="remark"]:not(.is-collapsed) > .callout-content {
+  display: inline;
 }
 
 .callout[data-callout="remark"]:not(.is-collapsed) > .callout-content > p:first-child {
@@ -270,7 +268,7 @@
 .callout:is([data-callout="answer"], [data-callout="solution"], [data-callout="proof"]) > .callout-title {
   display: flex;
   align-items: center;
-  column-gap: 0.55em;
+  gap: 0 0.55em;
   min-block-size: 36px;
   padding: 0.18em 0;
   font-size: 0.96em;
@@ -308,21 +306,16 @@
 }
 
 /* Flush-right AMS Halmos QED marker. */
-.callout[data-callout="proof"]:not(.is-collapsed) > .callout-content > p:last-child::after,
-.callout[data-callout="proof"]:not(.is-collapsed) > .callout-content:has(> :last-child:not(p))::after {
+.callout[data-callout="proof"]:not(.is-collapsed) > .callout-content > p:last-child {
+  display: inline;
+}
+
+.callout[data-callout="proof"]:not(.is-collapsed) > .callout-content:not(:empty)::after {
   content: "□";
   color: var(--mts-ink);
   font-size: 1.05em;
-}
-
-.callout[data-callout="proof"]:not(.is-collapsed) > .callout-content > p:last-child::after {
   float: inline-end;
   margin-inline-start: 0.75em;
-}
-
-.callout[data-callout="proof"]:not(.is-collapsed) > .callout-content:has(> :last-child:not(p))::after {
-  display: block;
-  text-align: end;
 }
 
 /* Larger 44px touch targets on iPadOS / touch devices. */
@@ -346,8 +339,7 @@
   display: grid;
   grid-template-columns: 4.4em minmax(0, 1fr);
   grid-template-rows: auto auto;
-  column-gap: 0.9em;
-  row-gap: 0.65em;
+  gap: 0.65em 0.9em;
   align-items: center;
   margin-block: 0.9em;
   padding: 0.3em 0;
@@ -672,6 +664,6 @@
 @media print {
   .mts-statement,
   .callout[data-callout="remark"] {
-    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }
