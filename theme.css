@@ -439,9 +439,17 @@ img[src*="adaptive-"][src*=".svg"] {
   color: var(--mts-muted);
 }
 
-.callout:is([data-callout="definition"], [data-callout="theorem"], [data-callout="lemma"], [data-callout="corollary"], [data-callout="proposition"], [data-callout="axiom"], [data-callout="conjecture"], [data-callout="formula"], [data-callout="notation"]) > .callout-title::after {
+.callout:is([data-callout="definition"], [data-callout="theorem"], [data-callout="lemma"], [data-callout="corollary"], [data-callout="proposition"], [data-callout="axiom"], [data-callout="conjecture"], [data-callout="formula"], [data-callout="notation"]):not(.folio-default-title, .mts-default-title, .mc-default-title) > .callout-title::after {
   content: var(--mts-type);
   grid-column: 1 / -1;
+}
+
+.callout:is([data-callout="definition"], [data-callout="theorem"], [data-callout="lemma"], [data-callout="corollary"], [data-callout="proposition"], [data-callout="axiom"], [data-callout="conjecture"], [data-callout="formula"], [data-callout="notation"]):is(.folio-default-title, .mts-default-title, .mc-default-title) > .callout-title::after {
+  content: none;
+}
+
+.callout:is([data-callout="definition"], [data-callout="theorem"], [data-callout="lemma"], [data-callout="corollary"], [data-callout="proposition"], [data-callout="axiom"], [data-callout="conjecture"], [data-callout="formula"], [data-callout="notation"]) > .callout-title::after,
+.callout:is([data-callout="definition"], [data-callout="theorem"], [data-callout="lemma"], [data-callout="corollary"], [data-callout="proposition"], [data-callout="axiom"], [data-callout="conjecture"], [data-callout="formula"], [data-callout="notation"]):is(.folio-default-title, .mts-default-title, .mc-default-title) > .callout-title > .callout-title-inner {
   color: var(--mts-margin-color);
   font: 600 0.68em / 1.3 var(--font-interface);
   text-transform: uppercase;
