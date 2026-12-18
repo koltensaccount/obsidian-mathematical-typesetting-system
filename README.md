@@ -1,22 +1,22 @@
 # Mathematical Typesetting System
 
-A pure-CSS Obsidian theme crafted for mathematical and technical notes — warm archival paper in Light mode, calm charcoal ink in Dark mode, classic serif typography, booktabs tables, and margin-noted theorem environments.
+Mathematical Typesetting System is a pure-CSS Obsidian theme for mathematical and technical notes. It uses cream paper in Light mode, warm charcoal in Dark mode, serif body typography, booktabs tables, and margin-noted theorem callouts.
 
-![Mathematical Typesetting System — Light Mode](assets/preview-light.png)
+![Mathematical Typesetting System in Light mode](assets/preview-light.png)
 
-![Mathematical Typesetting System — Dark Mode](assets/preview-dark.png)
+![Mathematical Typesetting System in Dark mode](assets/preview-dark.png)
 
-## Features
+## What the theme includes
 
-- **Textbook Typography:** Serif prose (`Baskerville` / `Iowan Old Style` / `Palatino` / `Georgia`) paired with clean UI sans-serif, optically calibrated inline math, generous display-equation breathing room, and an intentional H1–H6 hierarchy.
-- **Warm Light & Dark Palettes:** Archival cream paper (`Light`) and low-glare warm charcoal (`Dark`), with balanced slate accents and print-ready `@media print` paper overrides.
-- **Margin-Noted Mathematical Callouts:** Write standard Obsidian callouts — no plugins or JavaScript required:
-  - **Margin statements:** `definition`, `theorem`, `lemma`, `corollary`, `proposition`, `axiom`, `conjecture`, `formula`, `notation`
-  - **Inline remarks:** `remark`
-  - **Collapsible disclosures with flush-right QED (`□`):** `proof`, `answer`, `solution`
-  - **Reading sources:** `source`
-- **Booktabs Tables:** Centered tables with clean top, header, and bottom rules and tabular numerals.
-- **Responsive & Mobile-Safe:** Margin callouts stack cleanly on phones, narrow split panes, and iPadOS, with generous touch targets on collapsible disclosures.
+- **Textbook typography.** Body text uses `Baskerville`, `Iowan Old Style`, `Palatino`, or `Georgia`, paired with a sans-serif interface font, scaled inline math, padded display equations, and distinct styles for headings H1 through H6.
+- **Light, Dark, and print palettes.** Light mode uses cream paper, Dark mode uses low-glare warm charcoal, both modes use slate accents, and `@media print` overrides prepare notes for paper printing.
+- **Margin-noted mathematical callouts.** Write standard Obsidian callouts without plugins or JavaScript:
+  - Use `definition`, `theorem`, `lemma`, `corollary`, `proposition`, `axiom`, `conjecture`, `formula`, and `notation` for margin-labeled statements.
+  - Use `remark` for inline remarks.
+  - Use `proof`, `answer`, and `solution` for collapsible disclosures with a flush-right `□` QED symbol.
+  - Use `source` for reading sources.
+- **Booktabs tables.** Tables center on the page with top, header, and bottom rules and tabular numerals.
+- **Mobile and split-pane layout.** Margin callouts stack vertically on phones, narrow split panes, and iPadOS, and collapsible disclosures use large touch targets.
 
 ## Example Markdown
 
@@ -43,18 +43,20 @@ A pure-CSS Obsidian theme crafted for mathematical and technical notes — warm 
 
 ## Installation
 
-### From Obsidian Community Themes
-1. Open **Settings → Appearance → Themes → Manage**.
-2. Search for **Mathematical Typesetting System** and click **Install and use**.
+### From Obsidian Community themes
 
-### Manual Installation
+1. Open Settings, go to Appearance, then Themes, and select Manage.
+2. Search for Mathematical Typesetting System and click Install and use.
+
+### Manual installation
+
 1. Download `theme.css` and `manifest.json` from this repository.
-2. Place them in `<your-vault>/.obsidian/themes/Mathematical Typesetting System/`.
-3. Select **Mathematical Typesetting System** under **Settings → Appearance → Themes**.
+2. Place both files in `<your-vault>/.obsidian/themes/Mathematical Typesetting System/`.
+3. Open Settings, go to Appearance, then Themes, and select Mathematical Typesetting System.
 
-## Building from Source
+## Building from source
 
-Requires Python 3 (zero external dependencies):
+Building requires Python 3 with no external dependencies:
 
 ```bash
 python3 scripts/build.py
